@@ -1,0 +1,139 @@
+
+
+--------PROJECTION EXAMPLES----------------------`
+
+
+
+-- create
+CREATE TABLE EMPLOYEE (
+  empId NUMBER PRIMARY KEY,
+  name VARCHAR2(15) NOT NULL,
+  dept VARCHAR2(10) NOT NULL,
+  sal  NUMBER(7),
+  comm NUMBER(4),
+  doj  DATE,
+  place VARCHAR2(20) NOT NULL
+);
+
+-- insert
+INSERT INTO EMPLOYEE VALUES (1, 'Clark', 'Sales', 13008, 2000, TO_DATE('12-08-2022', 'DD-MM-YYYY'),'Bangalore');
+INSERT INTO EMPLOYEE VALUES (2, 'Dave', 'Accounting', 13008, 3000, TO_DATE('23-08-2022', 'DD-MM-YYYY'),'Mumbai');
+INSERT INTO EMPLOYEE VALUES (3, 'Ava', 'Sales', 583783, 4000, TO_DATE('21-08-2025', 'DD-MM-YYYY'),'Chennai');
+INSERT INTO EMPLOYEE VALUES (4, 'Chad', 'Manager', 738284, 5000, TO_DATE('25-08-2025', 'DD-MM-YYYY'),'Kolkata');
+
+
+-- fetch 
+SELECT * FROM EMPLOYEE;
+
+
+
+
+
+05/08/25:
+
+-- SELECTION  QUERIES
+SELECT * FROM EMPLOYEE WHERE name = 'Dave';
+
+SELECT name,sal,comm FROM EMPLOYEE where name='Clark';
+
+
+SELECT * FROM EMPLOYEE WHERE sal > 2000;
+
+--OPERATORS 
+--OR Operator
+
+SELECT dept,name FROM EMPLOYEE WHERE dept='Sales' or dept= 'Manager';
+--AND OPERATOR
+SELECT name,dept,sal FROM EMPLOYEE WHERE dept='Sales' and sal>2000;
+
+--MULTIPLE OR OPERATOR
+
+SELECT name,dept FROM EMPLOYEE WHERE dept='Sales' or dept='Accounting' or dept='Manager';
+
+
+--Concatenation
+
+SELECT 'I HAVE ' || sal || ' salary from '|| name FROM EMPLOYEE;
+
+
+
+
+Display name, salary and commission given to all the employees.
+Display name of the employee along with their date of joining.
+Display dname and location for all the depts.
+Display all the details of the employee along with annual salary.
+Display name and salary with a hike of 20%.
+Display name and annual salary of an employee with a deduction of 10%.
+Display all the details of the employees along with an annual bonus of 2000.
+Display total salary given to each employee (sal+comm). 
+Display name and designation along with 100 penalty in salary.
+
+--1st question
+SELECT NAME, SAL, COMM FROM EMPLOYEE;
+
+--2nd question
+SELECT NAME, DOJ FROM EMPLOYEE;
+
+--3RD question
+SELECT dept, place from EMPLOYEE
+
+--4th question
+SELECT empId,name,dept,sal,comm,doj,place,(sal * 12) AS annual_salary FROM EMPLOYEE;   (or instaed of all column names (tablename.*)
+
+--5TH question
+SELECT name, sal + (sal * 0.20) AS SAL_WITH_20percent_HIKE FROM EMPLOYEE;
+
+--6th question
+SELECT name, sal - (sal*0.10) AS sal_with_10percnt_deduct from EMPLOYEE;
+
+--7th question
+SELECT empId,name,dept,sal,comm,doj,place,(sal * 12) AS annual_salary, ((sal*12)+2000) AS bonus_2000 FROM EMPLOYEE
+
+--8th question
+SELECT (sal+comm) AS Total_salry_sal_comm FROM EMPLOYEE;
+
+--9TH question
+SELECT name, dept, (sal-100) AS net_salary FROM EMPLOYEE;
+
+-----------------------------------------------------------------------------------------------------------------------------------------
+
+
+SELECTION EXAMPLES::
+Fetching data from rows and columns using 'where' keyword
+
+
+
+10.Display names and salary of the employees working in dept 10 and salary is less than 1000 rupees.
+
+SELECT names,sal FROM EMP WHERE dept=10 and sal < 1000;
+
+11.Display name and hiredate of an employee hired on '09-jun-1981.
+SELECT name, hiredate FROM EMP WHERE hiredate='09-jun-1981';
+
+Display details of the employee hired after '01-jan-1982.
+SELECT * FROM EMP WHERE hiredate>'01-jan-1982';
+
+Display name sal and hiredate of the employees who were hired before 1985 .
+SELECT name, sal, hiredate FROM EMP WHERE hiredate<1985;
+   
+Display name and sal along with his annual salary if the annual salary is more than 12000.
+SELECT name, sal, (sal*12) AS annual_sal FROM EMP WHERE annual_sal>12000;
+
+Display details of employees having commission more than salary.
+SELECT * FROM EMP WHERE comm>sal;
+
+Display name and deptno of the employees if the works in dept 10 or 20 . 
+SELECT name, deptno, FROM EMP WHERE deptno=10 or deptno=20;
+
+Display name and sal and deptno of the employees if emp gets more than 1250 but less than 4000 and works in dept 20.
+SELECT name, sal, deptno FROM EMP WHERE sal>1250 and sal<4000 and deptno=20;
+
+Display details of the emp along with annual salary if they are working in dept 30 as salesman and their annual salary has to be greater than 14000. 
+SELECT EMP.* (sal*12) AS annual_sal FROM EMP WHERE deptno=30 and dept='SALESMAN' and annual_sal>14000;
+
+
+Display name and sal , annual sal and deptno if deptno is 20 earning more than 1100 and annual salary exceeds 12000.
+SELECT name, sal,(sal*12) AS annual_sal, deptno FROM EMP WHERE deptno=20 and sal>1100 and annual_sal>12000;
+
+
+
